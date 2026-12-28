@@ -46,3 +46,11 @@ seasonal-events:
     enabled: false
 messages:
   prefix: '<gradient:#b58cff:#f4d47c><bold>IMPERIUM</bold></gradient> <dark_gray>»</dark_gray> '
+
+resource-pack:
+  required: true
+  # Replace with a direct HTTPS download URL for Imperium-ResourcePack.zip.
+  url: "https://YOUR-DIRECT-DOWNLOAD-URL/Imperium-ResourcePack.zip"
+  # SHA-1 is generated alongside the resource-pack ZIP; keep it in sync after edits.
+  sha1: "940ce2f2e3428bf0fdbfb7764a1a7532d9f3e6d2"
+  prompt: "Imperium SMP requires its custom equipment textures."

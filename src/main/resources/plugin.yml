@@ -1,5 +1,5 @@
 name: ImperiumEquipment
-version: 1.0.0
+version: 1.1.0
 main: com.imperium.opequipment.OPEquipment
 api-version: '1.21.11'
 author: Imperium SMP
@@ -8,7 +8,7 @@ commands:
   imperium:
     description: Imperium Equipment administration and information command.
     usage: /imperium help
-    aliases: [ie, iequipment]
+    aliases: [ie, iequipment, imphelp]
 permissions:
   imperium.admin:
     description: Full access to Imperium Equipment administration.

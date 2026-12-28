@@ -14,7 +14,7 @@ public final class RecipeManager {
     private final OPEquipment plugin; private final ItemFactory items; private final EventManager events;
     public RecipeManager(OPEquipment plugin, ItemFactory items, EventManager events){this.plugin=plugin;this.items=items;this.events=events;}
     public void registerAll(){
-        for(String id:List.of("void_sword","titan_pickaxe","lumberjack_axe","storm_bow","poseidons_trident","infernal_hammer","natures_wrath","excavator","newyear_helmet","newyear_chestplate","newyear_leggings","newyear_boots","santa_helmet","santa_chestplate","santa_leggings","santa_boots","elf_helmet","elf_chestplate","elf_leggings","elf_boots")) Bukkit.removeRecipe(new NamespacedKey(plugin,"recipe_"+id));
+        for(String id:List.of("void_sword","titan_pickaxe","lumberjack_axe","storm_bow","poseidons_trident","infernal_hammer","natures_wrath","excavator","newyear_helmet","newyear_chestplate","newyear_leggings","newyear_boots","santa_helmet","santa_chestplate","santa_leggings","santa_boots","elf_helmet","elf_chestplate","elf_leggings","elf_boots","rare_mace","imperium_sword","imperium_axe","imperium_spear","imperium_shield","imperium_bow","imperium_crossbow")) Bukkit.removeRecipe(new NamespacedKey(plugin,"recipe_"+id));
         recipe("void_sword", "ENE", "ENE", " S ", Map.of('E',Material.ENDER_EYE,'N',Material.NETHERITE_INGOT,'S',Material.STICK));
         recipe("titan_pickaxe", "NBN", " D ", " D ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.NETHER_STAR,'D',Material.DIAMOND));
         recipe("lumberjack_axe", "NBN", "NS ", " S ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.EMERALD_BLOCK,'S',Material.STICK));
@@ -23,6 +23,13 @@ public final class RecipeManager {
         recipe("infernal_hammer", "BIB", "NIN", " S ", Map.of('B',Material.BLAZE_ROD,'I',Material.BLAZE_POWDER,'N',Material.NETHERITE_INGOT,'S',Material.STICK));
         recipe("natures_wrath", "EAE", " D ", " D ", Map.of('E',Material.EMERALD,'A',Material.AMETHYST_SHARD,'D',Material.DIAMOND));
         recipe("excavator", "NBN", " D ", " D ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.DIAMOND_BLOCK,'D',Material.DIAMOND));
+        recipe("rare_mace", "NBN", " E ", " S ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.HEAVY_CORE,'E',Material.BREEZE_ROD,'S',Material.BREEZE_ROD));
+        recipe("imperium_sword", "NBN", "NEN", " S ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.NETHER_STAR,'E',Material.END_CRYSTAL,'S',Material.STICK));
+        recipe("imperium_axe", "NBN", "N S", "  S", Map.of('N',Material.NETHERITE_INGOT,'B',Material.NETHER_STAR,'S',Material.STICK));
+        recipe("imperium_spear", "  N", " B ", "S  ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.HEART_OF_THE_SEA,'S',Material.BREEZE_ROD));
+        recipe("imperium_shield", "NBN", "NSN", " N ", Map.of('N',Material.NETHERITE_INGOT,'B',Material.NETHER_STAR,'S',Material.SHIELD));
+        recipe("imperium_bow", "NBN", "NSN", "NBN", Map.of('N',Material.NETHERITE_INGOT,'B',Material.STRING,'S',Material.BOW));
+        recipe("imperium_crossbow", "NBN", "RSR", "NBN", Map.of('N',Material.NETHERITE_INGOT,'B',Material.STRING,'R',Material.REDSTONE_BLOCK,'S',Material.CROSSBOW));
         if(events.isActive("newyear")) seasonal("newyear",Material.GOLD_BLOCK,Material.FIREWORK_ROCKET,Material.AMETHYST_SHARD);
         if(events.isActive("christmas")) seasonal("santa",Material.RED_DYE,Material.SNOW_BLOCK,Material.GOLD_INGOT);
         if(events.isActive("elf")) seasonal("elf",Material.GREEN_DYE,Material.EMERALD,Material.GOLD_INGOT);

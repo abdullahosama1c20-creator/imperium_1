@@ -5,6 +5,7 @@ import com.imperium.opequipment.item.ItemFactory;
 import com.imperium.opequipment.listener.AbilityListener;
 import com.imperium.opequipment.listener.ArmorListener;
 import com.imperium.opequipment.listener.ToolListener;
+import com.imperium.opequipment.listener.ResourcePackListener;
 import com.imperium.opequipment.manager.CooldownManager;
 import com.imperium.opequipment.manager.EventManager;
 import com.imperium.opequipment.recipe.RecipeManager;
@@ -32,6 +33,7 @@ public final class OPEquipment extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new AbilityListener(this), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(this), this);
         getServer().getPluginManager().registerEvents(new ToolListener(this), this);
+        getServer().getPluginManager().registerEvents(new ResourcePackListener(this), this);
         ImperiumCommand command = new ImperiumCommand(this);
         if (getCommand("imperium") != null) {
             getCommand("imperium").setExecutor(command);

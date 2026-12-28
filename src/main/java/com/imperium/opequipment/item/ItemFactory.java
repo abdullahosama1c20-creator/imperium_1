@@ -32,6 +32,22 @@ public final class ItemFactory {
         add("infernal_hammer", "Infernal Hammer", Material.NETHERITE_AXE, NamedTextColor.RED, "Sneak + right-click: infernal ground slam.");
         add("natures_wrath", "Nature's Wrath", Material.DIAMOND_HOE, NamedTextColor.DARK_GREEN, "Sneak + right-click: entangle nearby enemies.");
         add("excavator", "Excavator", Material.NETHERITE_SHOVEL, NamedTextColor.YELLOW, "Sneak + right-click: excavate a 3x3 face.");
+
+        // Imperium's signature custom-textured weapon collection.
+        add("rare_mace", "Imperium Relic: Starfall", Material.MACE, NamedTextColor.GOLD,
+                "A rare relic reserved for the worthy.", "Density VII • Wind Burst II • Breach IV", "Right-click: unleash a charged shockwave.");
+        add("imperium_sword", "Imperium Sovereign Blade", Material.NETHERITE_SWORD, NamedTextColor.GOLD,
+                "The blade of the Imperium throne.", "Right-click: Sovereign Arc.");
+        add("imperium_axe", "Imperium Waraxe", Material.NETHERITE_AXE, NamedTextColor.RED,
+                "A brutal weapon forged for conquest.", "Sneak + right-click: Cleaving Impact.");
+        add("imperium_spear", "Imperium Sky-Piercer", Material.DIAMOND_SPEAR, NamedTextColor.AQUA,
+                "A custom-forged spear built for the charge.", "Lunge forward to pierce your target.");
+        add("imperium_shield", "Imperium Aegis", Material.SHIELD, NamedTextColor.BLUE,
+                "The unbreakable emblem of Imperium.", "Sneak + right-click: Aegis Pulse.");
+        add("imperium_bow", "Imperium Longbow", Material.BOW, NamedTextColor.GREEN,
+                "A precision bow with devastating shots.", "Arrows carry Imperium force.");
+        add("imperium_crossbow", "Imperium Repeater", Material.CROSSBOW, NamedTextColor.LIGHT_PURPLE,
+                "A rapid, piercing crossbow.", "Sneak + right-click: load an empowered volley.");
     }
     private void armorSet(String set, String display, Material h, Material c, Material l, Material b, Color color) {
         addArmor(set+"_helmet", display+" Helmet", h, color); addArmor(set+"_chestplate", display+" Chestplate", c, color);
@@ -50,13 +66,78 @@ public final class ItemFactory {
         meta.displayName(Component.text(d.name(), d.color()).decorate(net.kyori.adventure.text.format.TextDecoration.BOLD));
         List<Component> lore = new ArrayList<>(); lore.add(Component.text("IMPERIUM SMP", NamedTextColor.DARK_GRAY));
         for (String line : d.lore()) lore.add(Component.text(line, NamedTextColor.GRAY));
-        meta.lore(lore); meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
+        meta.lore(lore); meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.getPersistentDataContainer().set(plugin.itemIdKey(), PersistentDataType.STRING, d.id());
         if (meta instanceof LeatherArmorMeta leather && d.leatherColor() != null) leather.setColor(d.leatherColor());
         if (d.id().startsWith("legendary_")) meta.addEnchant(Enchantment.UNBREAKING, 5, true);
         if (d.id().endsWith("_sword")) meta.addEnchant(Enchantment.SHARPNESS, 7, true);
         if (d.id().equals("titan_pickaxe") || d.id().equals("excavator")) meta.addEnchant(Enchantment.EFFICIENCY, 6, true);
-        stack.setItemMeta(meta); return stack;
+
+        // Custom item model keys are supplied by the mandatory Imperium resource pack.
+        if (Set.of("rare_mace", "imperium_sword", "imperium_axe", "imperium_spear", "imperium_shield", "imperium_bow", "imperium_crossbow").contains(d.id())) {
+            meta.setItemModel(new org.bukkit.NamespacedKey(plugin, d.id()));
+        }
+        switch (d.id()) {
+            case "rare_mace" -> {
+                meta.addEnchant(Enchantment.DENSITY, 7, true);
+                meta.addEnchant(Enchantment.WIND_BURST, 2, true);
+                meta.addEnchant(Enchantment.BREACH, 4, true);
+                meta.addEnchant(Enchantment.SMITE, 6, true);
+                meta.addEnchant(Enchantment.BANE_OF_ARTHROPODS, 6, true);
+                meta.addEnchant(Enchantment.FIRE_ASPECT, 2, true);
+                meta.addEnchant(Enchantment.UNBREAKING, 5, true);
+                meta.addEnchant(Enchantment.MENDING, 1, true);
+            }
+            case "imperium_sword" -> {
+                meta.addEnchant(Enchantment.SHARPNESS, 10, true); meta.addEnchant(Enchantment.FIRE_ASPECT, 3, true);
+                meta.addEnchant(Enchantment.LOOTING, 5, true); meta.addEnchant(Enchantment.SWEEPING_EDGE, 5, true);
+                meta.addEnchant(Enchantment.UNBREAKING, 5, true); meta.addEnchant(Enchantment.MENDING, 1, true);
+            }
+            case "imperium_axe" -> {
+                meta.addEnchant(Enchantment.SHARPNESS, 9, true); meta.addEnchant(Enchantment.EFFICIENCY, 7, true);
+                meta.addEnchant(Enchantment.FORTUNE, 5, true); meta.addEnchant(Enchantment.UNBREAKING, 5, true);
+                meta.addEnchant(Enchantment.MENDING, 1, true);
+            }
+            case "imperium_spear" -> {
+                meta.addEnchant(Enchantment.LUNGE, 4, true); meta.addEnchant(Enchantment.SHARPNESS, 8, true);
+                meta.addEnchant(Enchantment.IMPALING, 7, true); meta.addEnchant(Enchantment.UNBREAKING, 5, true);
+                meta.addEnchant(Enchantment.MENDING, 1, true);
+            }
+            case "imperium_shield" -> {
+                meta.addEnchant(Enchantment.UNBREAKING, 5, true); meta.addEnchant(Enchantment.MENDING, 1, true);
+                meta.addEnchant(Enchantment.THORNS, 4, true);
+            }
+            case "imperium_bow" -> {
+                meta.addEnchant(Enchantment.POWER, 8, true); meta.addEnchant(Enchantment.PUNCH, 4, true);
+                meta.addEnchant(Enchantment.FLAME, 1, true); meta.addEnchant(Enchantment.INFINITY, 1, true);
+                meta.addEnchant(Enchantment.UNBREAKING, 5, true);
+            }
+            case "imperium_crossbow" -> {
+                meta.addEnchant(Enchantment.QUICK_CHARGE, 5, true); meta.addEnchant(Enchantment.PIERCING, 7, true);
+                meta.addEnchant(Enchantment.MULTISHOT, 2, true); meta.addEnchant(Enchantment.UNBREAKING, 5, true);
+                meta.addEnchant(Enchantment.MENDING, 1, true);
+            }
+        }
+        stack.setItemMeta(meta);
+        // Unsafe additions intentionally preserve mutually-exclusive OP enchantment combinations.
+        if (d.id().equals("rare_mace")) {
+            stack.addUnsafeEnchantment(Enchantment.DENSITY, 7);
+            stack.addUnsafeEnchantment(Enchantment.WIND_BURST, 2);
+            stack.addUnsafeEnchantment(Enchantment.BREACH, 4);
+            stack.addUnsafeEnchantment(Enchantment.SMITE, 6);
+            stack.addUnsafeEnchantment(Enchantment.BANE_OF_ARTHROPODS, 6);
+            stack.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
+            stack.addUnsafeEnchantment(Enchantment.UNBREAKING, 5);
+            stack.addUnsafeEnchantment(Enchantment.MENDING, 1);
+        }
+        if (d.id().equals("imperium_crossbow")) {
+            stack.addUnsafeEnchantment(Enchantment.QUICK_CHARGE, 5);
+            stack.addUnsafeEnchantment(Enchantment.PIERCING, 7);
+            stack.addUnsafeEnchantment(Enchantment.MULTISHOT, 2);
+            stack.addUnsafeEnchantment(Enchantment.UNBREAKING, 5);
+            stack.addUnsafeEnchantment(Enchantment.MENDING, 1);
+        }
+        return stack;
     }
     public String id(ItemStack stack) {
         if (stack == null || !stack.hasItemMeta()) return null;
