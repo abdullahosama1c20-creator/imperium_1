@@ -1,0 +1,48 @@
+settings:
+  debug: false
+  announcements: true
+  ability-pvp: true
+  ability-pve: true
+  world-blacklist: []
+  cooldown-multiplier: 1.0
+armor:
+  legendary:
+    damage-reduction: 0.20
+    negate-chance: 0.10
+  newyear:
+    knockback-chance: 0.15
+    double-jump: true
+  santa:
+    heal-chance: 0.20
+  elf:
+    dodge-chance: 0.15
+    dodge-cooldown-seconds: 20
+abilities:
+  void-projectile:
+    damage: 9.0
+    cooldown-seconds: 8
+  midnight-celebration:
+    radius: 6.0
+    damage: 6.0
+    cooldown-seconds: 60
+  christmas-miracle:
+    cooldown-seconds: 90
+  infernal-slam:
+    radius: 5.0
+    damage: 8.0
+    cooldown-seconds: 12
+  nature-roots:
+    radius: 4.0
+    cooldown-seconds: 15
+  poseidon-pulse:
+    damage: 7.0
+    cooldown-seconds: 8
+seasonal-events:
+  newyear:
+    enabled: false
+  christmas:
+    enabled: false
+  elf:
+    enabled: false
+messages:
+  prefix: '<gradient:#b58cff:#f4d47c><bold>IMPERIUM</bold></gradient> <dark_gray>»</dark_gray> '

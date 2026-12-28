@@ -1,0 +1,24 @@
+name: ImperiumEquipment
+version: 1.0.0
+main: com.imperium.opequipment.OPEquipment
+api-version: '1.21.11'
+author: Imperium SMP
+description: Legendary equipment, seasonal armor, abilities and custom recipes for Imperium SMP.
+commands:
+  imperium:
+    description: Imperium Equipment administration and information command.
+    usage: /imperium help
+    aliases: [ie, iequipment]
+permissions:
+  imperium.admin:
+    description: Full access to Imperium Equipment administration.
+    default: op
+  imperium.give:
+    description: Give custom Imperium equipment.
+    default: op
+  imperium.event:
+    description: Manage seasonal events.
+    default: op
+  imperium.test:
+    description: Test equipment abilities.
+    default: op
