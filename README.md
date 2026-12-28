@@ -42,3 +42,18 @@ Legendary armor (4 pieces); New Year's, Santa and Elf leather armor (4 pieces ea
 - Ability values and event availability are configurable in `config.yml`.
 - Abilities respect the configured PvP/PvE switches and world blacklist.
 - This project uses the public Paper API only; it does not use NMS.
+
+
+## Mandatory custom resource pack
+
+The project includes `Imperium-ResourcePack.zip` for Minecraft Java 1.21.11 (resource-pack format 75). Upload this ZIP to a direct HTTPS download host (not an HTML landing page), then set `resource-pack.url` in `plugins/ImperiumEquipment/config.yml` to that direct download URL. The included pack SHA-1 is `940ce2f2e3428bf0fdbfb7764a1a7532d9f3e6d2` and is pre-filled in the default config. If you rebuild or edit the pack, regenerate the SHA-1 and update the config.
+
+The plugin requests the pack as required on every join. Declining, download failure, or reload failure results in a kick; reconnecting sends the prompt again. The Minecraft protocol reports successful application, not proof that a player manually inspected or retained the texture files.
+
+### Added signature weapons
+
+- `rare_mace`: Density VII, Wind Burst II, Breach IV, Smite VI, Bane of Arthropods VI, Fire Aspect II, Unbreaking V, Mending; right-click Starfall shockwave.
+- `imperium_sword`, `imperium_axe`, `imperium_spear`, `imperium_shield`, `imperium_bow`, `imperium_crossbow`, all with unique custom item models and textures.
+- `/imphelp` gives players an in-game guide to commands, weapons, enchantments, and ability controls.
+
+**Before starting the live server:** configure a real public HTTPS pack URL. The default placeholder is intentionally rejected by the join enforcement listener.
